@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="320">
+  <rect width="1200" height="320" fill="#0B0F19"/>
+  <g stroke="#1E293B" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="320"/>
+    <line x1="1120" y1="0" x2="1120" y2="320"/>
+    <line x1="0" y1="64" x2="1200" y2="64"/>
+    <line x1="0" y1="256" x2="1200" y2="256"/>
+  </g>
+  <rect x="80" y="96" width="8" height="128" fill="#38BDF8"/>
+  <text x="116" y="154" fill="#F8FAFC" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5">FraterChrist</text>
+  <text x="116" y="200" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="22">PRE-MVP DEMO // BUILT FROM FIRST PRINCIPLES</text>
+  <text x="1100" y="288" text-anchor="end" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="16">v0.1-premvp · DEC 2026</text>
+</svg>
