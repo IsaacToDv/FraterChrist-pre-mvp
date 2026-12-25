@@ -13,7 +13,6 @@
   ![HTML5](https://img.shields.io/badge/HTML5-0F172A?style=flat-square&logo=html5&logoColor=38BDF8)
   ![CSS3](https://img.shields.io/badge/CSS3-0F172A?style=flat-square&logo=css&logoColor=38BDF8)
   ![JavaScript](https://img.shields.io/badge/JavaScript-0F172A?style=flat-square&logo=javascript&logoColor=38BDF8)
-  ![TypeScript](https://img.shields.io/badge/TypeScript-0F172A?style=flat-square&logo=typescript&logoColor=38BDF8)
   ![React](https://img.shields.io/badge/React-0F172A?style=flat-square&logo=react&logoColor=38BDF8)
   ![Node.js](https://img.shields.io/badge/Node.js-0F172A?style=flat-square&logo=nodedotjs&logoColor=38BDF8)
   ![Express](https://img.shields.io/badge/Express-0F172A?style=flat-square&logo=express&logoColor=38BDF8)
@@ -32,7 +31,7 @@ Este repositorio es una **demostración parcial pública** de mi proyecto person
 
 | Capa | Tecnología | Rol |
 | :--- | :--- | :--- |
-| **Interfaz** | HTML5, CSS3, JS moderno → React + TypeScript | Estructura semántica, tokens nativos y UI tipada |
+| **Interfaz** | HTML5, CSS3, JS moderno → React | Estructura semántica, tokens nativos y UI modular |
 | **API** | Node.js + Express | Arquitectura por capas (`routes → controllers → services → repositories`) |
 | **Base de datos** | PostgreSQL 16 (`pg` nativo) | Esquema relacional, índices y SQL parametrizado (`$1, $2`) |
 | **Seguridad** | `argon2`/`bcrypt` + JWT + RBAC | Hash de contraseñas y control de acceso por rol |
@@ -40,7 +39,7 @@ Este repositorio es una **demostración parcial pública** de mi proyecto person
 
 ```mermaid
 flowchart LR
-    UI["Frontend (HTML5/CSS3 -> React + TS)"] -->|JSON + JWT| API["Express API"]
+    UI["Frontend (HTML5/CSS3 -> React)"] -->|JSON + JWT| API["Express API"]
     API --> MW["Auth / RBAC"] --> C["Controllers"] --> S["Services"] --> R["Repositories (SQL)"] --> DB[("PostgreSQL 16")]
 ```
 
@@ -50,7 +49,7 @@ flowchart LR
 - [x] Plantilla de PR, `.gitignore`, `CHANGELOG.md` y documentación inicial.
 - [ ] `v0.1` — HTML5 semántico y tokens CSS.
 - [ ] `v0.2` – `v0.5` — Esquema PostgreSQL, DOM seguro, API Express y auth JWT.
-- [ ] `v0.6` – `v0.9` — Migración a React + TS, feed con `JOIN`s, pruebas e integración con Docker.
+- [ ] `v0.6` – `v0.9` — Migración a React, feed con `JOIN`s, pruebas e integración con Docker.
 
 ## Inicio rápido
 
