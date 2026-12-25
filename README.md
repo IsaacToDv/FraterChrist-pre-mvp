@@ -26,8 +26,7 @@ Este repositorio es una **demostración parcial pública** de mi proyecto person
 ## Alcance de la demo
 
 - **Feed básico:** listado y publicación de contenido.
-- **Autenticación y perfiles:** registro, inicio de sesión con JWT y perfil de usuario.
-- **Módulo de estudio (demo):** vista simplificada para practicar estado, validación y SQL relacional.
+- **Registro de usuarios y perfiles:** autenticación con JWT y perfil de usuario.
 
 ## Stack y arquitectura
 
