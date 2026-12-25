@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/logo_frater_christ.svg" alt="logo deFraterChrist" width="100%" />
+  <img src="docs/assets/logo_frater_christ.svg" alt="logo deFraterChrist" width="180" />
 
   # FraterChrist (Pre-MVP Demo)
 
