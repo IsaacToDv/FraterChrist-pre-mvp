@@ -3,95 +3,57 @@
 
   # FraterChrist (Pre-MVP Demo)
 
-  **Demostración técnica de arquitectura web full-stack construida desde primeros principios.**
+  **Demo pública full-stack construida desde primeros principios.**
 
-  ![Etapa](https://img.shields.io/badge/Etapa-Pre--MVP%20Demo-0F172A?style=flat-square)
-  ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-  ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-  ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-  ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=flat-square&logo=postgresql&logoColor=white)
-  ![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-  ![React](https://img.shields.io/badge/React-TypeScript-2563EB?style=flat-square&logo=react&logoColor=white)
-  ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
-  ![Licencia](https://img.shields.io/badge/Licencia-GPL--3.0-blue?style=flat-square)
+  ![Etapa](https://img.shields.io/badge/Etapa-Pre--MVP_Demo-334155?style=flat-square&labelColor=0F172A)
+  ![Licencia](https://img.shields.io/badge/Licencia-GPL--3.0-334155?style=flat-square&labelColor=0F172A)
+
+  <br />
+
+  ![HTML5](https://img.shields.io/badge/HTML5-0F172A?style=flat-square&logo=html5&logoColor=38BDF8)
+  ![CSS3](https://img.shields.io/badge/CSS3-0F172A?style=flat-square&logo=css&logoColor=38BDF8)
+  ![JavaScript](https://img.shields.io/badge/JavaScript-0F172A?style=flat-square&logo=javascript&logoColor=38BDF8)
+  ![TypeScript](https://img.shields.io/badge/TypeScript-0F172A?style=flat-square&logo=typescript&logoColor=38BDF8)
+  ![React](https://img.shields.io/badge/React-0F172A?style=flat-square&logo=react&logoColor=38BDF8)
+  ![Node.js](https://img.shields.io/badge/Node.js-0F172A?style=flat-square&logo=nodedotjs&logoColor=38BDF8)
+  ![Express](https://img.shields.io/badge/Express-0F172A?style=flat-square&logo=express&logoColor=38BDF8)
+  ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-0F172A?style=flat-square&logo=postgresql&logoColor=38BDF8)
+  ![Docker](https://img.shields.io/badge/Docker-0F172A?style=flat-square&logo=docker&logoColor=38BDF8)
 </div>
 
-> Este repositorio contiene una **demostración pública parcial (Pre-MVP)** de mi proyecto personal de red social cristiana. El alcance completo, las funcionalidades definitivas y la visión de producto se mantienen en privado. Elegí un stack sin cajas negras para demostrar aprendizaje empírico y respaldar mi perfil como aprendiz **SENA ADSO**.
+Este repositorio es una **demostración parcial pública** de mi proyecto personal. El producto completo y su hoja de ruta estratégica se mantienen en privado. Aquí construyo cada capa sin cajas negras (sin ORMs ni BaaS) para demostrar dominio real de fundamentos y respaldar mi perfil como aprendiz **SENA ADSO**.
 
-## Alcance de esta demo pública
+## Alcance de la demo
 
-Esta versión demuestra únicamente el núcleo técnico base:
+- **Feed básico:** listado y publicación de contenido.
+- **Autenticación y perfiles:** registro, inicio de sesión con JWT y perfil de usuario.
+- **Módulo de estudio (demo):** vista simplificada para practicar estado, validación y SQL relacional.
 
-- **Feed de demostración:** listado y publicación básica de contenido.
-- **Autenticación y perfiles:** registro, inicio de sesión con JWT y perfil básico.
-- **Módulo de estudio (demo):** vista simplificada para practicar estado, validación y consultas relacionales.
+## Stack y arquitectura
 
-## Stack técnico del Pre-MVP
-
-Para dominar los fundamentos antes de usar abstracciones avanzadas, esta demo implementa cada capa de forma explícita:
-
-| Capa | Implementación en esta demo |
-| :--- | :--- |
-| **Interfaz base** | HTML5 semántico, CSS3 (tokens nativos Swiss/Bento) y JS moderno |
-| **Frontend interactivo** | Migración progresiva de Vanilla JS → **React + TypeScript** |
-| **Backend / API** | Node.js + Express por capas (`routes → controllers → services → repositories`) |
-| **Base de datos** | PostgreSQL 16 puro (`schema.sql`, `JOIN`s, índices) con driver nativo `pg` |
-| **Autenticación** | Hash manual (`argon2`/`bcrypt`) + JWT firmados + middleware RBAC |
-| **Entorno local** | Docker Compose (`db`, `api`, `frontend`) |
-
-## Arquitectura del Pre-MVP
+| Capa | Tecnología | Rol |
+| :--- | :--- | :--- |
+| **Interfaz** | HTML5, CSS3, JS moderno → React + TypeScript | Estructura semántica, tokens nativos y UI tipada |
+| **API** | Node.js + Express | Arquitectura por capas (`routes → controllers → services → repositories`) |
+| **Base de datos** | PostgreSQL 16 (`pg` nativo) | Esquema relacional, índices y SQL parametrizado (`$1, $2`) |
+| **Seguridad** | `argon2`/`bcrypt` + JWT + RBAC | Hash de contraseñas y control de acceso por rol |
+| **Entorno local** | Docker Compose | Ejecución reproducible (`db`, `api`, `frontend`) |
 
 ```mermaid
 flowchart LR
-    Client["Frontend (HTML5/CSS3 -> React + TS)"] -->|JSON + JWT| API["Express REST API"]
-    API --> Auth["Auth Middleware"]
-    Auth --> Ctrl["Controllers"]
-    Ctrl --> Svc["Services (Lógica de negocio)"]
-    Svc --> Repo["Repositories (SQL parametrizado)"]
-    Repo -->|pg Pool| DB[("PostgreSQL 16")]
+    UI["Frontend (HTML5/CSS3 -> React + TS)"] -->|JSON + JWT| API["Express API"]
+    API --> MW["Auth / RBAC"] --> C["Controllers"] --> S["Services"] --> R["Repositories (SQL)"] --> DB[("PostgreSQL 16")]
 ```
 
-## Estructura del repositorio
+## Estado actual
 
-```text
-FraterChrist-pre-mvp/
-├── .github/
-│   └── pull_request_template.md
-├── database/
-│   ├── schema.sql
-│   ├── seed.sql
-│   └── queries/
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── middlewares/
-│   │   ├── routes/
-│   │   ├── controllers/
-│   │   ├── services/
-│   │   ├── repositories/
-│   │   └── app.js
-│   ├── tests/
-│   └── package.json
-├── frontend/
-│   ├── index.html
-│   ├── css/
-│   │   ├── tokens.css
-│   │   ├── layout.css
-│   │   └── components.css
-│   └── js/
-├── docs/
-│   ├── architecture.md
-│   ├── api-contracts.md
-│   └── assets/
-│       └── banner.svg
-├── .env.example
-├── .gitignore
-├── docker-compose.yml
-├── CHANGELOG.md
-└── README.md
-```
+- [x] Estructura base del repositorio (`database/`, `backend/`, `frontend/`, `docs/`, `.github/`).
+- [x] Plantilla de PR, `.gitignore`, `CHANGELOG.md` y documentación inicial.
+- [ ] `v0.1` — HTML5 semántico y tokens CSS.
+- [ ] `v0.2` – `v0.5` — Esquema PostgreSQL, DOM seguro, API Express y auth JWT.
+- [ ] `v0.6` – `v0.9` — Migración a React + TS, feed con `JOIN`s, pruebas e integración con Docker.
 
-## Inicio rápido (local con Docker)
+## Inicio rápido
 
 ```bash
 git clone https://github.com/IsaacToDv/FraterChrist-pre-mvp.git
@@ -100,29 +62,15 @@ cp .env.example .env
 docker compose up --build
 ```
 
-## Hoja de ruta de la demo
-
-- `v0.1-premvp`: HTML5 semántico, tokens CSS Swiss/Bento y estructura base.
-- `v0.2-premvp`: App Shell responsivo y esquema relacional PostgreSQL.
-- `v0.3-premvp`: Interactividad DOM y renderizado seguro contra XSS.
-- `v0.4-premvp`: API REST en Express por capas + driver `pg` nativo.
-- `v0.5-premvp`: Registro/login con hash, JWT y rutas protegidas.
-- `v0.6-premvp`: Migración del frontend a React + TypeScript.
-- `v0.7-premvp`: Feed demo con `JOIN`s en SQL y paginación.
-- `v0.8-premvp`: Vista demo de estudio/lectura con persistencia en PostgreSQL.
-- `v0.9-premvp`: Dockerización completa, pruebas de integración y cierre de la demo.
-
 ## Transparencia de IA y autoría
 
-La **idea original**, la visión, el diseño de producto y la autoría de **FraterChrist** pertenecen exclusivamente a **Isaac Daniel Torrenegra Cantillo**.
+La idea original, el diseño y la autoría de **FraterChrist** pertenecen exclusivamente a **Isaac Daniel Torrenegra Cantillo**. El uso de IA en este repositorio se limita a:
 
-El uso de inteligencia artificial en este repositorio se limita estrictamente a:
+- **Aprendizaje:** explicaciones, tutoría técnica y revisión de código.
+- **Tareas repetitivas:** esqueletos iniciales (*boilerplate*) y formato de documentación.
 
-- **Aprendizaje:** explicaciones, desglose de conceptos, tutoría técnica y revisión de código.
-- **Tareas repetitivas:** esqueletos iniciales (*scaffolding*), *boilerplate* y formato de documentación.
-
-Todas las decisiones técnicas, la lógica de negocio, el modelado de datos y la comprensión de cada línea subida permanecen bajo control y verificación directa del autor.
+Cada decisión técnica y línea integrada es verificada por el autor.
 
 ## Licencia
 
-Distribuido bajo la [Licencia GPL-3.0](LICENSE).
+Distribuido bajo [GPL-3.0](LICENSE).
