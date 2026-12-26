@@ -2,7 +2,9 @@
 
 Todos los cambios relevantes de FraterChrist (Pre-MVP Demo) se documentan en este archivo.
 
-## [Sin publicar] - v0.1-premvp (Semana 1)
-- Inicializada la arquitectura limpia por capas (`database/`, `backend/`, `frontend/`, `docs/`, `.github/`).
-- Configurados `.gitignore`, plantilla de Pull Request y `README.md` en español con el alcance de la demo pública y declaración de transparencia de IA.
-- Pendiente: subir `docs/assets/banner.svg`, crear `frontend/index.html` y `frontend/css/tokens.css`.
+## [v0.1-premvp] - 2026-12-27 (En curso)
+- Estructura base por capas (`database/`, `backend/`, `frontend/`, `docs/`, `docs/negocio/`, `.github/`).
+- `.gitignore`, plantilla de PR, logo proporcionado (`docs/assets/logo_frater_christ.svg`) y `README.md` optimizado con paleta Simple Icons.
+- Hoja de ruta de 8 rebanadas verticales (`v0.1-premvp` a `v0.8-premvp`) y Definition of Done.
+- Alcance público acotado a Feed básico, registro de usuarios y perfiles, con declaración de transparencia de IA.
+- Pendiente para cerrar `v0.1-premvp`: `frontend/index.html`, `frontend/css/tokens.css` y barra de navegación base de la demo.

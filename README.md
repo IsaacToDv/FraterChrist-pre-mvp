@@ -43,13 +43,26 @@ flowchart LR
     API --> MW["Auth / RBAC"] --> C["Controllers"] --> S["Services"] --> R["Repositories (SQL)"] --> DB[("PostgreSQL 16")]
 ```
 
-## Estado actual
+## Releases semanales (rebanadas verticales)
 
-- [x] Estructura base del repositorio (`database/`, `backend/`, `frontend/`, `docs/`, `.github/`).
-- [x] Plantilla de PR, `.gitignore`, `CHANGELOG.md` y documentación inicial.
-- [ ] `v0.1` — HTML5 semántico y tokens CSS.
-- [ ] `v0.2` – `v0.5` — Esquema PostgreSQL, DOM seguro, API Express y auth JWT.
-- [ ] `v0.6` – `v0.9` — Migración a React, feed con `JOIN`s, pruebas e integración con Docker.
+Cada cierre semanal entrega un incremento vertical probado en Docker, fusionado por Pull Request a `main` y etiquetado como Release:
+
+| Release | Fecha | Rebanada vertical | Estado |
+| :--- | :--- | :--- | :--- |
+| `v0.1-premvp` | 27 dic 2026 | Cimientos del repo, tokens CSS y barra de navegación demo | En curso |
+| `v0.2-premvp` | 2 ene 2027 | Feed en BD (`schema.sql`, `seed.sql`, tabla `posts`, diagrama ER) | Pendiente |
+| `v0.3-premvp` | 9 ene 2027 | Feed + API (`GET/POST /api/posts`, `pg` parametrizado `$1, $2`) | Pendiente |
+| `v0.4-premvp` | 16 ene 2027 | Auth real (`users`/`profiles`, `bcrypt`/`argon2`, JWT y middleware) | Pendiente |
+| `v0.5-premvp` | 23 ene 2027 | Perfiles conectados a PostgreSQL y publicaciones propias | Pendiente |
+| `v0.6-premvp` | 30 ene 2027 | Migración de shell, Auth, Feed y Perfil a React | Pendiente |
+| `v0.7-premvp` | 6 feb 2027 | Pulido de demo pública (estados `loading`/`empty`/`error` y paginación) | Pendiente |
+| `v0.8-premvp` | 13–20 feb 2027 | Docker Compose completo, pruebas de integración, GIF y vitrina SENA | Pendiente |
+
+## Definición de terminado (DoD)
+
+- **Reproducibilidad:** clonar, copiar `.env.example` a `.env` y levantar todo sin rutas locales.
+- **Seguridad básica:** cero credenciales en Git, cero SQL concatenado y cero HTML sin sanitizar en el DOM.
+- **Alcance protegido:** solo se publica la demo parcial y se mantiene el aviso de autoría y transparencia de IA.
 
 ## Inicio rápido
 
